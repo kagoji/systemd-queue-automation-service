@@ -1,0 +1,14 @@
+[Unit]
+Description=VdocRobi Bulk 6 Queue Worker
+After=network.target
+
+[Service]
+User=web
+Group=web
+WorkingDirectory=/var/www/html/CineSpot
+ExecStart=/usr/bin/php /var/www/html/CineSpot/artisan queue:work --queue=vdocrobi_bulk_6_queue --timeout=0
+SyslogIdentifier=vdocrobi_bulk_6_queue
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+[Unit]
+Description=CineSpotRobi Bulk 1 Queue Worker
+After=network.target
+
+[Service]
+User=web
+Group=web
+WorkingDirectory=/var/www/html/CineSpot
+ExecStart=/usr/bin/php /var/www/html/CineSpot/artisan queue:work --queue=cinespotrobi_bulk_1_queue --timeout=0
+SyslogIdentifier=cinespotrobi_bulk_1_queue
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

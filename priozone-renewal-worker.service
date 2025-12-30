@@ -1,0 +1,14 @@
+[Unit]
+Description=Priozone Renewal Worker
+After=network.target
+
+[Service]
+User=web
+Group=web
+WorkingDirectory=/var/www/html/CineSpot
+ExecStart=/usr/bin/php /var/www/html/CineSpot/artisan queue:work --queue=renew_priozone_queue --timeout=0 --sleep=3 --tries=1
+SyslogIdentifier=priozone-renewal-worker
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+[Unit]
+Description=Iqra Bulk 2 Queue Worker
+After=network.target
+
+[Service]
+User=web
+Group=web
+WorkingDirectory=/var/www/html/CineSpot
+ExecStart=/usr/bin/php /var/www/html/CineSpot/artisan queue:work --queue=iqra_bulk_2_queue --timeout=0  --tries=1
+SyslogIdentifier=iqra-bulk-2-queue-worker
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

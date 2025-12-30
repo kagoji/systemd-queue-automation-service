@@ -1,0 +1,17 @@
+[Unit]
+Description=BangladramaBlink Bulk 1 Queue Worker
+After=network.target
+
+[Service]
+User=web
+Group=web
+WorkingDirectory=/var/www/html/CineSpot
+ExecStart=/usr/bin/php /var/www/html/CineSpot/artisan queue:work --queue=bangladramablink_bulk_1_queue --timeout=0 --sleep=0
+SyslogIdentifier=bangladramablink_bulk_1_queue
+Restart=always
+Nice=-5
+CPUQuota=50%
+MemoryLimit=2024M
+
+[Install]
+WantedBy=multi-user.target

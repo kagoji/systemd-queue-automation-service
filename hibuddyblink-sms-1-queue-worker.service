@@ -1,0 +1,14 @@
+[Unit]
+Description=HiBuddyBlink SMS 1 Queue Worker
+After=network.target
+
+[Service]
+User=web
+Group=web
+WorkingDirectory=/var/www/html/CineSpot
+ExecStart=/usr/bin/php /var/www/html/CineSpot/artisan queue:work --queue=hibuddyblink_sms_queue --timeout=0
+SyslogIdentifier=hibuddyblink_sms_queue
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

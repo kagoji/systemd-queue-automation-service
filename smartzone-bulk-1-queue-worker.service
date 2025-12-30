@@ -1,0 +1,14 @@
+[Unit]
+Description=Smartzone Bulk 1 Queue Worker
+After=network.target
+
+[Service]
+User=web
+Group=web
+WorkingDirectory=/var/www/html/CineSpot
+ExecStart=/usr/bin/php /var/www/html/CineSpot/artisan queue:work --queue=smartzone_bulk_1_queue --timeout=0
+SyslogIdentifier=smartzone_bulk_1_queue
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

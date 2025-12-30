@@ -1,0 +1,15 @@
+[Unit]
+Description=CineSpot Queue Worker
+After=network.target
+
+[Service]
+TimeoutSec=50000
+User=web
+Group=web
+WorkingDirectory=/var/www/html/CineSpot
+ExecStart=/usr/bin/php /var/www/html/CineSpot/artisan queue:work --timeout=10000 --sleep=3 --tries=1 --daemon
+Restart=always
+SyslogIdentifier=cinespot-queue-worker
+
+[Install]
+WantedBy=multi-user.target

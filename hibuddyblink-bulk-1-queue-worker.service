@@ -1,0 +1,18 @@
+[Unit]
+Description=HiBuddyBlink Bulk 1 Queue Worker
+After=network.target
+
+[Service]
+User=web
+Group=web
+WorkingDirectory=/var/www/html/CineSpot
+ExecStart=/usr/bin/php /var/www/html/CineSpot/artisan queue:work --queue=hibuddyblink_bulk_1_queue --timeout=0 --sleep=0
+SyslogIdentifier=hibuddyblink_bulk_1_queue
+Restart=always
+Nice=-5
+CPUQuota=50%
+MemoryLimit=500M
+
+
+[Install]
+WantedBy=multi-user.target

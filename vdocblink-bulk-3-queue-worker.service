@@ -1,0 +1,19 @@
+[Unit]
+Description=VdocBlink Bulk 3 Queue Worker
+After=network.target
+
+[Service]
+User=web
+Group=web
+WorkingDirectory=/var/www/html/CineSpot
+ExecStart=/usr/bin/php /var/www/html/CineSpot/artisan queue:work --queue=vdocblink_bulk_3_queue --timeout=0 --sleep=0
+SyslogIdentifier=vdocblink_bulk_3_queue
+Restart=always
+Restart=always
+Nice=-5
+CPUQuota=50%
+MemoryLimit=500M
+
+
+[Install]
+WantedBy=multi-user.target

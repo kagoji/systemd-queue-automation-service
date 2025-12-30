@@ -1,0 +1,15 @@
+[Unit]
+Description=Bangladrama 3 Renewal Worker
+After=network.target
+
+[Service]
+User=web
+Group=web
+WorkingDirectory=/var/www/html/CineSpot
+ExecStart=/usr/bin/php /var/www/html/CineSpot/artisan queue:work --queue=renew_bangladrama_3_queue --timeout=0 --sleep=3 --tries=3
+Restart=always
+RestartSec=3
+SyslogIdentifier=bangladrama-3-renewal-worker
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+[Unit]
+Description=Mcomics Robi 1 Renewal Worker
+After=network.target
+
+[Service]
+User=web
+Group=web
+WorkingDirectory=/var/www/html/CineSpot
+ExecStart=/usr/bin/php /var/www/html/CineSpot/artisan queue:work --queue=renew_mcomicsrobi_1_queue --timeout=0 --sleep=3 --tries=1
+Restart=always
+RestartSec=3
+SyslogIdentifier=mcomics-robi-1-renewal-worker
+
+[Install]
+WantedBy=multi-user.target

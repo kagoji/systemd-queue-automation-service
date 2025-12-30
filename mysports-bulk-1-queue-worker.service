@@ -1,0 +1,14 @@
+[Unit]
+Description=MySports Bulk 1 Queue Worker
+After=network.target
+
+[Service]
+User=web
+Group=web
+WorkingDirectory=/var/www/html/CineSpot
+ExecStart=/usr/bin/php /var/www/html/CineSpot/artisan queue:work --queue=mysports_bulk_1_queue --timeout=0  --tries=1
+SyslogIdentifier=mysports_bulk_1_queue
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

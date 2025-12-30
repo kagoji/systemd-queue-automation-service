@@ -1,0 +1,18 @@
+[Unit]
+Description=StarzoneRobi Bulk 2 Queue Worker
+After=network.target
+
+[Service]
+User=web
+Group=web
+WorkingDirectory=/var/www/html/CineSpot
+ExecStart=/usr/bin/php /var/www/html/CineSpot/artisan queue:work --queue=starzonerobi_bulk_2_queue --timeout=0 --sleep=0
+SyslogIdentifier=starzonerobi_bulk_2_queue
+Restart=always
+Nice=-5
+CPUQuota=50%
+MemoryLimit=500M
+
+
+[Install]
+WantedBy=multi-user.target

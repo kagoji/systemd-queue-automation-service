@@ -1,0 +1,14 @@
+[Unit]
+Description=CineSpotBlink Bulk 5 Queue Worker
+After=network.target
+
+[Service]
+User=web
+Group=web
+WorkingDirectory=/var/www/html/CineSpot
+ExecStart=/usr/bin/php /var/www/html/CineSpot/artisan queue:work --queue=cinespotblink_bulk_5_queue --timeout=0
+SyslogIdentifier=cinespotblink_bulk_5_queue
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
